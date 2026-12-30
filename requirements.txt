@@ -1,0 +1,6 @@
+streamlit
+anthropic
+python-dotenv
+reportlab
+python-docx
+jinja2

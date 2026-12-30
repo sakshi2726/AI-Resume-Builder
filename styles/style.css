@@ -1,0 +1,11 @@
+.app-header {
+    border-left: 8px solid #0F766E;
+    background: #1F3A5F;
+    color: #FFFFFF;
+    padding: 1.2rem 1.5rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+.app-header h1 { color: #FFFFFF; margin: 0; padding: 0; font-size: 2rem; }
+.app-header p { margin: 0.3rem 0 0; }
+.stButton button { border-radius: 6px; font-weight: 600; }

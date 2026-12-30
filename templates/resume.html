@@ -1,0 +1,49 @@
+<style>
+  .resume { background: #fff; color: #111; font-family: Calibri, Arial, sans-serif;
+            max-width: 800px; margin: auto; padding: 32px; border: 1px solid #ccc; }
+  .resume h1 { color: #111; margin: 0; padding: 0; font-size: 28px; }
+  .resume h2 { color: #111; font-size: 17px; border-bottom: 1px solid #111;
+               margin: 18px 0 8px; padding: 0 0 3px; }
+  .resume p, .resume ul { margin: 4px 0; }
+</style>
+
+<div class="resume">
+  <h1>{{ data.full_name }}</h1>
+  <p><strong>{{ data.job_role }}</strong></p>
+  <p>{{ [data.email, data.phone, data.location] | select | join(" | ") }}</p>
+  <p>{{ [data.linkedin, data.github] | select | join(" | ") }}</p>
+
+  {% if data.summary %}
+    <h2>Professional Summary</h2>
+    <p>{{ data.summary }}</p>
+  {% endif %}
+
+  {% if data.skills %}
+    <h2>Technical Skills</h2>
+    <p>{{ data.skills | join(", ") }}</p>
+  {% endif %}
+
+  {% if data.experience %}
+    <h2>Work Experience</h2>
+    {% for job in data.experience %}
+      <p><strong>{{ job.job_title }}</strong>, {{ job.company }}
+         ({{ job.start_date }} - {{ job.end_date }})</p>
+      {% if job.description %}
+        <ul>
+          {% for point in job.description.split(";") if point.strip() %}
+            <li>{{ point.strip() }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% if data.education %}
+    <h2>Education</h2>
+    {% for edu in data.education %}
+      <p><strong>{{ edu.degree }}</strong>, {{ edu.institution }}
+         ({{ edu.start_year }} - {{ edu.end_year }})
+         {% if edu.score %} | Score: {{ edu.score }}{% endif %}</p>
+    {% endfor %}
+  {% endif %}
+</div>
